@@ -1,0 +1,49 @@
+name: Verify Erdős #82 Witness (N_{>=7} >= 31)
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify SHA-256 checksums
+        run: sha256sum -c SHA256SUMS.txt
+
+      - name: Compile and run strict C99 verifier (-Wall -Wextra -Werror)
+        run: |
+          gcc -O3 -std=c99 -Wall -Wextra -Werror verify_standalone.c -o verify
+          ./verify witness_ge7_n30.g6 7
+          ./verify bonus/witnesses_ge7_n29.g6 7
+          ./verify bonus/witnesses_ge6_n20.g6 6
+          rm -f verify
+
+      - name: Run pure-Python stdlib verifier
+        run: |
+          python3 verify_exact_pure.py witness_ge7_n30.g6 7
+          python3 verify_exact_pure.py bonus/witnesses_ge7_n29.g6 7
+          python3 verify_exact_pure.py bonus/witnesses_ge6_n20.g6 6
+
+      - name: Install NumPy, SciPy (HiGHS) and python-sat (CaDiCaL)
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install numpy scipy python-sat
+
+      - name: Run SAT (30/30 UNSAT) + unpruned HiGHS MILP + 8-trap audit + full suite
+        run: |
+          python3 verify_sat.py witness_ge7_n30.g6 7 cnf --require-sat
+          python3 verify_all.py --require-sat
+
+      - name: Run standalone verify.sh
+        run: |
+          chmod +x verify.sh
+          ./verify.sh

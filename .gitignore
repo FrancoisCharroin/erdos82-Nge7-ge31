@@ -1,0 +1,12 @@
+SUBMISSION_DRAFTS.md
+g6_export.py
+__pycache__/
+*.pyc
+*.pyo
+verify
+verify.exe
+verify_c_bin
+verify_c_bin.exe
+proofs/
+.DS_Store
+*.tmp
