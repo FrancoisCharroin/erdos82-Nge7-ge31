@@ -64,7 +64,7 @@ gcc -O3 -std=c99 -Wall -Wextra -Werror verify_standalone.c -o verify
 ## 4. References
 
 - P. Erdős, S. Fajtlowicz, and W. Staton, *Degree sequences in triangle-free graphs*, Discrete Math. **92** (1991), 85–88 (Erdős Problem #82, posed 1988).
-- J. Dyson and B. D. McKay, *Induced regular subgraphs* (2026), [arXiv:2604.08215](https://arxiv.org/abs/2604.08215).
-- L. Ramos, M. Hulak, and F. de Queiroz, *On regular induced subgraphs* (Dec. 2026).
+- P.W. Dyson and B. D. McKay, *Induced regular subgraphs* (2026), [arXiv:2604.08215](https://arxiv.org/abs/2604.08215).
+- A.F. Ramos, D.B. Hulak, and R. de Queiroz, *On regular induced subgraphs* (Dec. 2026).
 - OEIS [A394563](https://oeis.org/A394563) ($N_{\ge k}$, least $n$ forcing an induced regular subgraph of order $\ge k$).
 - OEIS [A390257](https://oeis.org/A390257) ($F(n)$, largest $k$ forced in every graph on $n$ vertices).
